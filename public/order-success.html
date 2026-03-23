@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido confirmado | Alpaca Rantiykuy</title>
+    <meta name="description" content="Tu pedido fue registrado correctamente.">
+
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/checkout.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="checkout-body">
+    <main class="checkout-page">
+        <div class="container">
+            <section class="checkout-card success-card">
+                <p class="checkout-kicker">Pedido registrado</p>
+                <h1>¡Gracias por tu compra!</h1>
+                <p class="success-lead">
+                    Tu pedido fue registrado correctamente. Nos comunicaremos contigo para confirmar el pago y coordinar
+                    la entrega.
+                </p>
+
+                <div class="success-info">
+                    <div class="success-info-row">
+                        <span>Número de pedido</span>
+                        <strong id="success-order-id">—</strong>
+                    </div>
+
+                    <div class="success-info-row">
+                        <span>Método de pago</span>
+                        <strong id="success-payment-method">—</strong>
+                    </div>
+                </div>
+
+                <div id="success-payment-help" class="payment-help-card"></div>
+
+                <div class="checkout-actions">
+                    <button id="whatsapp-order-btn" type="button" class="btn-primary">
+                        Enviar pedido por WhatsApp
+                    </button>
+
+                    <a href="/products.html" class="btn-secondary">Seguir comprando</a>
+                    <a href="/" class="btn-secondary">Volver al inicio</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="/js/order-success.js"></script>
+</body>
+
+</html>

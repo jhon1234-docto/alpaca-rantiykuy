@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carrito | Alpaca Rantiykuy</title>
+    <meta name="description" content="Carrito de compras de Alpaca Rantiykuy." />
+
+    <link rel="stylesheet" href="/css/cart.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="logo">Alpaca <span>Rantiykuy</span></a>
+
+            <nav class="top-nav" aria-label="Navegación principal">
+                <a href="/">Inicio</a>
+                <a href="/products.html">Productos</a>
+                <a href="/checkout.html">Checkout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="cart-page">
+
+        <section class="cart-header">
+            <p class="cart-kicker">Compra</p>
+            <h1>Tu carrito</h1>
+            <p>Revisa tus productos antes de continuar con el pedido.</p>
+        </section>
+
+        <section class="cart-layout">
+            <div class="cart-left">
+                <div id="cart-empty" class="empty-box is-hidden">
+                    <h2>Tu carrito está vacío</h2>
+                    <p>Aún no has agregado productos a tu pedido.</p>
+                    <a href="/products.html" class="btn-primary">Ver productos</a>
+                </div>
+
+                <div id="cart-items" class="cart-items"></div>
+            </div>
+
+            <aside class="cart-right">
+                <div class="summary-card">
+                    <h2>Resumen del pedido</h2>
+
+                    <div class="summary-row">
+                        <span>Productos</span>
+                        <span id="summary-items-count">0</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="summary-subtotal">S/ 0.00</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Envío</span>
+                        <span>A coordinar</span>
+                    </div>
+
+                    <div class="summary-total">
+                        <span>Total estimado</span>
+                        <strong id="summary-total">S/ 0.00</strong>
+                    </div>
+
+                    <a href="/checkout.html" id="checkout-btn" class="btn-primary full-width">
+                        Continuar al checkout
+                    </a>
+
+                    <a href="/products.html" class="btn-secondary full-width">
+                        Seguir comprando
+                    </a>
+                </div>
+            </aside>
+        </section>
+
+    </main>
+
+    <script src="/js/cart.js"></script>
+</body>
+
+</html>

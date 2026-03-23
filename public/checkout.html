@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Alpaca Rantiykuy</title>
+    <meta name="description" content="Finaliza tu compra en Alpaca Rantiykuy.">
+
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/checkout.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="checkout-body">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="logo">Alpaca <span>Rantiykuy</span></a>
+
+            <nav class="top-nav" aria-label="Navegación principal">
+                <a href="/">Inicio</a>
+                <a href="/products.html">Productos</a>
+                <a href="/cart.html">Carrito</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="checkout-page">
+        <div class="container">
+            <section class="checkout-hero">
+                <p class="checkout-kicker">Finalizar compra</p>
+                <h1>Confirma tu pedido</h1>
+                <p>Completa tus datos para registrar correctamente la compra y coordinar el pago y la entrega.</p>
+            </section>
+
+            <section class="checkout-layout">
+                <div class="checkout-left">
+                    <form id="checkout-form" class="checkout-form" novalidate>
+                        <div class="checkout-card">
+                            <div class="section-head">
+                                <h2>Datos del cliente</h2>
+                                <p>Usaremos esta información para confirmar tu pedido.</p>
+                            </div>
+
+                            <div class="form-row two-cols">
+                                <div class="form-group">
+                                    <label for="customer-name">Nombre completo *</label>
+                                    <input type="text" id="customer-name" name="customer-name"
+                                        placeholder="Ej. María Quispe" autocomplete="name" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="customer-email">Correo electrónico *</label>
+                                    <input type="email" id="customer-email" name="customer-email"
+                                        placeholder="correo@ejemplo.com" autocomplete="email" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row two-cols">
+                                <div class="form-group">
+                                    <label for="customer-phone">Teléfono *</label>
+                                    <input type="text" id="customer-phone" name="customer-phone"
+                                        placeholder="Ej. 987654321" autocomplete="tel" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="payment-method">Método de pago *</label>
+                                    <select id="payment-method" name="payment-method" required>
+                                        <option value="TRANSFERENCIA">Transferencia</option>
+                                        <option value="EFECTIVO">Efectivo</option>
+                                        <option value="YAPE">Yape</option>
+                                        <option value="PLIN">Plin</option>
+                                        <option value="TARJETA">Tarjeta</option>
+                                        <option value="OTRO">Otro</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="payment-help" class="payment-help-card" aria-live="polite"></div>
+
+                            <div class="form-group">
+                                <label for="customer-address">Dirección de entrega *</label>
+                                <textarea id="customer-address" name="customer-address" rows="4"
+                                    placeholder="Ej. Av. Principal 123, Juliaca, Puno" autocomplete="street-address"
+                                    required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="order-notes">Notas adicionales</label>
+                                <textarea id="order-notes" name="order-notes" rows="4"
+                                    placeholder="Ej. Referencia del domicilio, horario preferido, indicaciones especiales, etc."></textarea>
+                            </div>
+
+                            <div class="checkout-actions">
+                                <button id="checkout-submit-btn" class="btn-primary" type="submit">
+                                    Confirmar pedido
+                                </button>
+
+                                <a href="/cart.html" class="btn-secondary">
+                                    Volver al carrito
+                                </a>
+                            </div>
+
+                            <div id="checkout-message" class="checkout-message" aria-live="polite"></div>
+                        </div>
+                    </form>
+                </div>
+
+                <aside class="checkout-right">
+                    <div class="summary-card">
+                        <div class="section-head">
+                            <h2>Resumen del pedido</h2>
+                            <p>Revisa tu compra antes de confirmar.</p>
+                        </div>
+
+                        <div id="checkout-items" class="checkout-items">
+                            <p>No hay productos.</p>
+                        </div>
+
+                        <div class="summary-divider"></div>
+
+                        <div class="summary-row">
+                            <span>Subtotal</span>
+                            <span id="checkout-subtotal">S/ 0.00</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Envío</span>
+                            <span>A coordinar</span>
+                        </div>
+
+                        <div class="summary-row">
+                            <span>Pago</span>
+                            <span id="checkout-payment-label">Transferencia bancaria</span>
+                        </div>
+
+                        <div class="summary-total">
+                            <span>Total estimado</span>
+                            <strong id="checkout-total">S/ 0.00</strong>
+                        </div>
+                    </div>
+                </aside>
+            </section>
+        </div>
+    </main>
+
+    <script src="/js/checkout.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel Admin · Alpaca Rantiykuy</title>
+
+  <link rel="stylesheet" href="/css/admin.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body class="admin-page">
+
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <div class="admin-brand-wrap">
+        <a href="/" class="admin-logo">Alpaca <span>Rantiykuy</span></a>
+        <p class="admin-header-subtitle">Panel de gestión comercial y operativa</p>
+      </div>
+
+      <div class="admin-header-actions">
+        <a href="/" class="admin-link-btn">Ver tienda</a>
+
+        <div class="admin-user-box">
+          <span class="admin-user-label">Sesión</span>
+          <strong id="admin-name">Admin</strong>
+        </div>
+
+        <button id="logout-btn" class="admin-btn ghost" type="button">
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-card">
+        <p class="sidebar-kicker">Gestión</p>
+        <h2>Administración</h2>
+        <p class="sidebar-text">
+          Gestiona productos, pedidos, clientes e indicadores desde un único panel.
+        </p>
+      </div>
+
+      <nav class="admin-tabs" role="tablist" aria-label="Panel admin">
+        <button class="tab active" type="button" data-tab="productos">Productos</button>
+        <button class="tab" type="button" data-tab="pedidos">Pedidos</button>
+        <button class="tab" type="button" data-tab="clientes">Clientes</button>
+        <button class="tab" type="button" data-tab="estadisticas">Estadísticas</button>
+        <button class="tab is-hidden" type="button" data-tab="usuarios" id="superadmin-users-tab">Usuarios</button>
+      </nav>
+    </aside>
+
+    <section class="admin-content">
+
+      <!-- PANEL PRODUCTOS -->
+      <section id="panel-productos" class="section panel active">
+        <div class="section-head-admin">
+          <div>
+            <p class="section-kicker">Catálogo</p>
+            <h1>Gestión de productos</h1>
+            <p>Crear, editar, cargar imágenes, variantes y controlar stock.</p>
+          </div>
+        </div>
+
+        <div id="editing-product-banner" class="editing-product-banner is-hidden">
+          <div>
+            <p class="editing-product-kicker">Editando</p>
+            <h3 id="editing-product-name">Producto actual</h3>
+          </div>
+          <span id="editing-product-id" class="editing-product-id">ID: —</span>
+        </div>
+
+        <div class="admin-grid two-columns">
+          <!-- FORMULARIO PRODUCTO -->
+          <div class="admin-card">
+            <div class="card-head">
+              <h3>Formulario de producto</h3>
+              <p>Registra o actualiza información del catálogo.</p>
+            </div>
+
+            <input id="product-id" type="hidden">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="product-name">Nombre *</label>
+                <input id="product-name" type="text" placeholder="Ej. Chompa Alpaca Premium">
+              </div>
+
+              <div class="form-group">
+                <label for="product-price">Precio *</label>
+                <input id="product-price" type="number" step="0.01" min="0" placeholder="0.00">
+              </div>
+            </div>
+
+            <div class="form-row three-cols">
+              <div class="form-group">
+                <label for="product-gender">Género</label>
+                <select id="product-gender">
+                  <option value="">Seleccionar</option>
+                  <option value="hombre">Hombre</option>
+                  <option value="mujer">Mujer</option>
+                  <option value="nino">Niño</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="product-material">Material</label>
+                <select id="product-material">
+                  <option value="">Seleccionar</option>
+                  <option value="alpacril">Alpacril</option>
+                  <option value="wayra">Wayra</option>
+                  <option value="alpino">Alpino</option>
+                  <option value="angora">Angora</option>
+                  <option value="iris">Iris</option>
+                  <option value="brillo">Brillo</option>
+                  <option value="accesorio">Accesorio</option>
+                  <option value="peleteria">Peletería</option>
+                  <option value="baby rabit">Baby Rabit</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="product-model">Modelo</label>
+                <select id="product-model">
+                  <option value="">Seleccionar</option>
+                  <option value="boinas">Boinas</option>
+                  <option value="canguro">Canguro</option>
+                  <option value="capa">Capa</option>
+                  <option value="cartera">Cartera</option>
+                  <option value="chal">Chal</option>
+                  <option value="chalina">Chalina</option>
+                  <option value="chompa">Chompa</option>
+                  <option value="chompon">Chompón</option>
+                  <option value="chullo">Chullo</option>
+                  <option value="cuellera">Cuellera</option>
+                  <option value="escapin">Escapín</option>
+                  <option value="falda">Falda</option>
+                  <option value="gorra">Gorra</option>
+                  <option value="guantes">Guantes</option>
+                  <option value="maletin">Maletín</option>
+                  <option value="medias">Medias</option>
+                  <option value="mochila">Mochila</option>
+                  <option value="morral">Morral</option>
+                  <option value="poncho">Poncho</option>
+                  <option value="poncho bolero">Poncho Bolero</option>
+                  <option value="sombrero">Sombrero</option>
+                  <option value="vincha">Vincha</option>
+                  <option value="chaleco">Chaleco</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="product-stock">Stock general</label>
+                <input id="product-stock" type="number" min="0" placeholder="0">
+              </div>
+
+              <div class="form-group">
+                <label for="product-category">Categoría</label>
+                <select id="product-category">
+                  <option value="">Sin categoría</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="product-description">Descripción</label>
+              <textarea id="product-description" rows="5"
+                placeholder="Describe el producto, sus características y detalles principales."></textarea>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="card-head compact">
+              <h3>Variantes</h3>
+              <p>Color, talla y stock por variante.</p>
+            </div>
+
+            <div id="variants-container" class="variants-container"></div>
+
+            <div class="form-actions-inline">
+              <button id="add-variant-btn" class="admin-btn secondary" type="button">
+                Agregar variante
+              </button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="card-head compact">
+              <h3>Imagen principal</h3>
+              <p>Sube la imagen principal del producto.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="product-image">Imagen principal</label>
+              <input id="product-image" type="file" accept="image/*">
+            </div>
+
+            <div class="preview-box">
+              <img id="image-preview" class="preview-image is-hidden" src="" alt="Vista previa">
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="card-head compact">
+              <h3>Galería por variante o general</h3>
+              <p>
+                Usa “General / sin variante” para imágenes de apoyo del producto.
+                Usa una variante específica para que la ficha del producto cambie la imagen al seleccionar ese color.
+              </p>
+            </div>
+
+            <div class="admin-tip-box">
+              <strong>Flujo recomendado:</strong>
+              <span>
+                1. Guarda el producto con sus variantes.<br>
+                2. Selecciona un color.<br>
+                3. Sube las imágenes de ese color.<br>
+                4. Repite para los demás colores.
+              </span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="product-image-variant">Asociar a variante</label>
+                <select id="product-image-variant">
+                  <option value="">General / sin variante</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="product-images">Imágenes de galería</label>
+                <input id="product-images" type="file" accept="image/*" multiple>
+              </div>
+            </div>
+
+            <div id="multiple-image-preview" class="multiple-image-preview"></div>
+
+            <div id="upload-progress" class="upload-progress is-hidden">
+              <span id="upload-progress-text">Subiendo...</span>
+            </div>
+
+            <div class="form-actions-inline">
+              <button id="upload-gallery-btn" class="admin-btn secondary" type="button">
+                Subir galería
+              </button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="card-head compact">
+              <h3>Acciones</h3>
+              <p>Guarda cambios, limpia formulario o elimina producto.</p>
+            </div>
+
+            <div class="form-actions">
+              <button id="save-product-btn" class="admin-btn primary" type="button">
+                Guardar producto
+              </button>
+
+              <button id="reset-product-btn" class="admin-btn ghost" type="button">
+                Limpiar formulario
+              </button>
+
+              <button id="btn-delete" class="admin-btn danger is-hidden" type="button">
+                Eliminar producto
+              </button>
+            </div>
+
+            <div id="msg-producto" class="admin-feedback is-hidden"></div>
+          </div>
+
+          <!-- LATERAL PRODUCTO -->
+          <div class="admin-card">
+            <div class="card-head">
+              <h3>Galería actual</h3>
+              <p>Imágenes asociadas al producto en edición.</p>
+            </div>
+
+            <div id="product-gallery-list" class="product-gallery-list">
+              <div class="empty-msg">Aún no hay imágenes cargadas.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="card-head">
+            <h3>Listado de productos</h3>
+            <p>Consulta, filtra y edita productos existentes.</p>
+          </div>
+
+          <div class="filters-bar">
+            <div class="filter-group">
+              <label for="products-search">Buscar producto</label>
+              <input type="text" id="products-search" placeholder="Nombre, modelo o material...">
+            </div>
+
+            <div class="filter-group">
+              <label for="products-category-filter">Categoría</label>
+              <select id="products-category-filter">
+                <option value="">Todas</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Imagen</th>
+                  <th>Nombre</th>
+                  <th>Modelo</th>
+                  <th>Material</th>
+                  <th>Precio</th>
+                  <th>Stock</th>
+                  <th>Categoría</th>
+                  <th>Variantes</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="products-table">
+                <tr>
+                  <td colspan="9">Cargando productos...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL PEDIDOS -->
+      <section id="panel-pedidos" class="section panel">
+        <div class="section-head-admin">
+          <div>
+            <p class="section-kicker">Ventas</p>
+            <h1>Gestión de pedidos</h1>
+            <p>Consulta pedidos, estados y detalle comercial de cada venta.</p>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="card-head">
+            <h3>Listado de pedidos</h3>
+            <p>Visualiza y administra pedidos registrados en la tienda.</p>
+          </div>
+
+          <div class="filters-bar">
+            <div class="filter-group">
+              <label for="orders-search">Buscar pedido</label>
+              <input type="text" id="orders-search" placeholder="Cliente, email o ID del pedido...">
+            </div>
+
+            <div class="filter-group">
+              <label for="orders-status-filter">Estado</label>
+              <select id="orders-status-filter">
+                <option value="">Todos</option>
+                <option value="PENDING">Pendiente</option>
+                <option value="PAID">Pagado</option>
+                <option value="SHIPPED">Enviado</option>
+                <option value="DELIVERED">Entregado</option>
+                <option value="CANCELLED">Cancelado</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Cliente</th>
+                  <th>Email</th>
+                  <th>Total</th>
+                  <th>Estado</th>
+                  <th>Fecha</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table">
+                <tr>
+                  <td colspan="7">Cargando pedidos...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="msg-pedidos" class="admin-feedback is-hidden"></div>
+        </div>
+      </section>
+
+      <!-- PANEL CLIENTES -->
+      <section id="panel-clientes" class="section panel">
+        <div class="section-head-admin">
+          <div>
+            <p class="section-kicker">Relación comercial</p>
+            <h1>Gestión de clientes</h1>
+            <p>Consulta clientes registrados, contacto y comportamiento de compra.</p>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="card-head">
+            <h3>Listado de clientes</h3>
+            <p>Información consolidada de clientes y consumo.</p>
+          </div>
+
+          <div class="filters-bar">
+            <div class="filter-group">
+              <label for="customers-search">Buscar cliente</label>
+              <input type="text" id="customers-search" placeholder="Nombre, email o teléfono...">
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Nombre</th>
+                  <th>Email</th>
+                  <th>Teléfono</th>
+                  <th>Dirección</th>
+                  <th>Pedidos</th>
+                  <th>Total comprado</th>
+                  <th>Registrado</th>
+                </tr>
+              </thead>
+              <tbody id="customers-table">
+                <tr>
+                  <td colspan="8">Cargando clientes...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL ESTADISTICAS -->
+      <section id="panel-estadisticas" class="section panel">
+        <div class="section-head-admin">
+          <div>
+            <p class="section-kicker">Indicadores</p>
+            <h1>Dashboard ejecutivo</h1>
+            <p>Resumen comercial, pedidos, clientes e inventario.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid dashboard-main-stats">
+          <div class="stat-card">
+            <div class="stat-icon bg-earth">💰</div>
+            <div class="stat-info">
+              <div class="stat-label">Ventas pagadas</div>
+              <div id="stat-sales" class="stat-value">--</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon bg-ocre">📦</div>
+            <div class="stat-info">
+              <div class="stat-label">Productos activos</div>
+              <div id="stat-products" class="stat-value">--</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon bg-terracotta">👥</div>
+            <div class="stat-info">
+              <div class="stat-label">Clientes registrados</div>
+              <div id="stat-customers" class="stat-value">--</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon bg-dark">🧾</div>
+            <div class="stat-info">
+              <div class="stat-label">Pedidos pendientes</div>
+              <div id="stat-pending-orders" class="stat-value">--</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-secondary-grid">
+          <div class="dashboard-card">
+            <div class="dashboard-card-title">Resumen de pedidos</div>
+
+            <div class="mini-stats-grid">
+              <div class="mini-stat">
+                <span>Pagados</span>
+                <strong id="stat-paid-orders">--</strong>
+              </div>
+
+              <div class="mini-stat">
+                <span>Enviados</span>
+                <strong id="stat-shipped-orders">--</strong>
+              </div>
+
+              <div class="mini-stat">
+                <span>Entregados</span>
+                <strong id="stat-delivered-orders">--</strong>
+              </div>
+
+              <div class="mini-stat">
+                <span>Cancelados</span>
+                <strong id="stat-cancelled-orders">--</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-card">
+            <div class="dashboard-card-title">Resumen de inventario</div>
+
+            <div class="mini-stats-grid">
+              <div class="mini-stat danger">
+                <span>Sin stock</span>
+                <strong id="stat-out-of-stock-count">--</strong>
+              </div>
+
+              <div class="mini-stat warning">
+                <span>Stock bajo</span>
+                <strong id="stat-low-stock-count">--</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-content-grid">
+          <div class="dashboard-card">
+            <div class="dashboard-card-title">Últimos pedidos</div>
+
+            <div class="orders-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Cliente</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                    <th>Fecha</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-orders-table">
+                  <tr>
+                    <td colspan="5">Cargando...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dashboard-card">
+            <div class="dashboard-card-title">Clientes recientes</div>
+
+            <div class="orders-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Teléfono</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-customers-table">
+                  <tr>
+                    <td colspan="3">Cargando...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-content-grid">
+          <div class="dashboard-card">
+            <div class="dashboard-card-title">Productos agotados</div>
+            <div id="out-of-stock-list" class="stock-alert-list">Cargando...</div>
+          </div>
+
+          <div class="dashboard-card">
+            <div class="dashboard-card-title">Productos con stock bajo</div>
+            <div id="low-stock-list" class="stock-alert-list">Cargando...</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-usuarios" class="section panel">
+        <div class="section-head-admin">
+          <div>
+            <p class="section-kicker">Control avanzado</p>
+            <h1>Gestión de usuarios</h1>
+            <p>Disponible solo para super administradores.</p>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="card-head">
+            <h3>Usuarios del sistema</h3>
+            <p>Consulta usuarios y cambia sus roles.</p>
+          </div>
+
+          <div class="filters-bar">
+            <div class="filter-group">
+              <label for="users-search">Buscar usuario</label>
+              <input type="text" id="users-search" placeholder="Nombre, email o rol...">
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Email</th>
+                  <th>Rol actual</th>
+                  <th>Nuevo rol</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="users-table">
+                <tr>
+                  <td colspan="6">Cargando usuarios...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="msg-users" class="admin-feedback is-hidden"></div>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <!-- MODAL DETALLE PEDIDO -->
+  <div id="order-detail-modal" class="admin-modal" hidden>
+    <div class="admin-modal-backdrop" data-close-order-modal="true"></div>
+
+    <div class="admin-modal-dialog large">
+      <div class="admin-modal-header">
+        <div>
+          <h3 id="order-modal-title">Detalle del pedido</h3>
+          <p id="order-modal-subtitle">Información completa del pedido</p>
+        </div>
+
+        <button id="close-order-modal-btn" class="icon-btn" type="button">✕</button>
+      </div>
+
+      <div class="admin-modal-body">
+        <div class="order-detail-grid">
+          <div class="detail-card">
+            <h4>Resumen</h4>
+            <div class="detail-list">
+              <div><span>ID:</span><strong id="detail-order-id">—</strong></div>
+              <div><span>Total:</span><strong id="detail-order-total">—</strong></div>
+              <div><span>Estado:</span><strong id="detail-order-status">—</strong></div>
+              <div><span>Fecha:</span><strong id="detail-order-date">—</strong></div>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <h4>Cliente</h4>
+            <div class="detail-list">
+              <div><span>Nombre:</span><strong id="detail-customer-name">—</strong></div>
+              <div><span>Email:</span><strong id="detail-customer-email">—</strong></div>
+              <div><span>Teléfono:</span><strong id="detail-customer-phone">—</strong></div>
+              <div><span>Dirección:</span><strong id="detail-customer-address">—</strong></div>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <h4>Pago</h4>
+            <div class="detail-list">
+              <div><span>Método:</span><strong id="detail-payment-method">—</strong></div>
+              <div><span>Estado pago:</span><strong id="detail-payment-status">—</strong></div>
+              <div><span>Monto:</span><strong id="detail-payment-amount">—</strong></div>
+              <div><span>Fecha pago:</span><strong id="detail-payment-date">—</strong></div>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <h4>Observaciones</h4>
+            <div id="detail-order-notes" class="detail-notes">Sin observaciones.</div>
+          </div>
+        </div>
+
+        <div class="detail-card">
+          <div class="detail-card-header">
+            <h4>Productos del pedido</h4>
+
+            <div class="status-actions">
+              <label for="detail-status-select">Cambiar estado</label>
+              <select id="detail-status-select">
+                <option value="PENDING">Pendiente</option>
+                <option value="PAID">Pagado</option>
+                <option value="SHIPPED">Enviado</option>
+                <option value="DELIVERED">Entregado</option>
+                <option value="CANCELLED">Cancelado</option>
+              </select>
+
+              <button id="save-order-status-btn" class="admin-btn primary" type="button">
+                Guardar estado
+              </button>
+            </div>
+          </div>
+
+          <div class="orders-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Variante</th>
+                  <th>SKU</th>
+                  <th>Cantidad</th>
+                  <th>Precio unitario</th>
+                  <th>Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="order-items-table-body">
+                <tr>
+                  <td colspan="6">Sin items</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="order-detail-feedback" class="admin-feedback is-hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+  <script src="/js/admin-orders.js"></script>
+  <script src="/js/admin-superadmin.js"></script>
+</body>
+
+</html>
